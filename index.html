@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[울트라위스키] 포켓몬 카드 일본 현지 팩 판매 비즈니스 전략 Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #151d30;
+      --card-border: #222f4c;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-yellow: #f59e0b;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    /* Deck Container */
+    #deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      position: absolute;
+      width: 90vw;
+      max-width: 1400px;
+      height: 85vh;
+      max-height: 850px;
+      background: linear-gradient(145deg, #131b2e 0%, #0d1322 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 50px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: scale(0.96) translateY(20px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+    }
+
+    .slide-tag {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .company-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent-yellow);
+      background: rgba(245, 158, 11, 0.1);
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    /* Content Area */
+    .slide-content {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Controls */
+    .nav-controls {
+      position: fixed;
+      bottom: 24px;
+      right: 40px;
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      transform: scale(1.05);
+    }
+
+    .slide-counter {
+      position: fixed;
+      bottom: 34px;
+      left: 40px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Common Card Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .badge-yellow { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-red { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-purple { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.8);
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    tr:hover {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .td-name {
+      text-align: left;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .td-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .highlight-green {
+      color: #10b981;
+      font-weight: 800;
+    }
+
+    .highlight-blue {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .highlight-yellow {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    /* Flow Steps */
+    .step-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    /* Key Metrics */
+    .metric-value {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #fff;
+      margin: 8px 0;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    
+    /* Detail Slide Styles */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: stretch;
+      height: 100%;
+    }
+    .detail-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      height: 100%;
+    }
+    .detail-box-img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+      transition: transform 0.3s;
+    }
+    .detail-box-img:hover {
+      transform: scale(1.04);
+    }
+    .detail-spec-badge {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      width: 100%;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .detail-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      justify-content: center;
+    }
+    .detail-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .detail-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detail-fin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .detail-fin-card {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .detail-fin-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Fullscreen indicator */
+    .key-tip {
+      font-size: 11px;
+      color: #64748b;
+      margin-left: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="deck-container">
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide active" data-slide="1">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">BUSINESS STRATEGY DECK</span>
+        <h1 class="slide-title">포켓몬 카드 일본 현지 팩 판매 비즈니스 전략</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content" style="align-items: center; text-align: center;">
+      <div style="max-width: 800px;">
+        <span class="badge badge-blue" style="font-size: 14px; padding: 6px 16px; margin-bottom: 20px;">
+          JAPAN DOMESTIC MARKET SPECIALIZED
+        </span>
+        <h2 style="font-size: 44px; font-weight: 900; line-height: 1.25; margin-bottom: 24px;">
+          TCG 박스 개봉 팩 분할 판매<br>
+          <span style="background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            소싱 리스크 제로화 & 마진 극대화 전략
+          </span>
+        </h2>
+        <p style="font-size: 18px; color: var(--text-muted); line-height: 1.6; margin-bottom: 40px;">
+          메루카리 C2C 소싱의 3대 사기(하단 개봉·리슈링크·서치팩)를 완벽 차단하고,<br>
+          저가 바닥팩(슈링크나시)과 고가 화제성팩(스니커덩크 정품)의 <strong>투 트랙(Two-Track) 매입</strong>을 통한 고수익 포트폴리오
+        </p>
+        <div style="display: flex; justify-content: center; gap: 30px;">
+          <div class="card" style="padding: 16px 28px; text-align: left;">
+            <div class="metric-label">분석 데이터베이스</div>
+            <div style="font-size: 20px; font-weight: 800; color: #fff;">TCGBUG 82종 실체결</div>
+          </div>
+          <div class="card" style="padding: 16px 28px; text-align: left;">
+            <div class="metric-label">타겟 판매 시장</div>
+            <div style="font-size: 20px; font-weight: 800; color: var(--accent-yellow);">일본 현지 (100% JPY)</div>
+          </div>
+          <div class="card" style="padding: 16px 28px; text-align: left;">
+            <div class="metric-label">평균 타겟 마진율</div>
+            <div style="font-size: 20px; font-weight: 800; color: var(--accent-green);">20% ~ 35%+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey)</span>
+      <span>01 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: WHY PACK SALE? -->
+  <div class="slide" data-slide="2">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">MARKET OPPORTUNITY</span>
+        <h1 class="slide-title">왜 완제품 박스가 아니라 "팩(Pack)"으로 파는가?</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--accent-blue);">
+          <div class="card-title"><span class="badge badge-blue">진입 장벽</span> 압도적인 고객 구매 전환율</div>
+          <p style="color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 20px;">
+            1BOX(2만~4만엔)는 라이트 유저나 관광객에게 심리적 부담이 극심합니다.<br>
+            반면 <strong>1팩 300엔~1,500엔</strong>은 즉석에서 가볍게 지갑을 여는 '충동 구매' 가격대입니다.
+          </p>
+          <div class="metric-value" style="color: var(--accent-blue);">10x+</div>
+          <div class="metric-label">박스 대비 거래 건수 회전율</div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--accent-green);">
+          <div class="card-title"><span class="badge badge-green">마진 극대화</span> 소분 분할 판매 프리미엄</div>
+          <p style="color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 20px;">
+            박스 통째 판매 시 마진율은 5~8%에 불과하지만,<br>
+            팩으로 쪼개어 분할 판매 시 <strong>20%에서 최대 30% 이상의 안정적 고마진</strong>이 창출됩니다.
+          </p>
+          <div class="metric-value" style="color: var(--accent-green);">20~30%</div>
+          <div class="metric-label">팩 분할 판매 실질 마진율</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>핵심: 객단가를 낮추어 대량 회전시키고, 소분 프리미엄으로 마진을 취하는 구조</span>
+      <span>02 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: THE DARK TRUTH -->
+  <div class="slide" data-slide="3">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">RISK ANALYSIS</span>
+        <h1 class="slide-title">시장의 어두운 진실: 왜 위험한가? (3대 사기 수법)</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card" style="border-left: 4px solid var(--accent-red);">
+          <div class="card-title" style="color: var(--accent-red);">1. 하단 개봉 (底開け / 소코아케)</div>
+          <span class="badge badge-red" style="margin-bottom: 10px;">슈링크나시의 최대 함정</span>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+            • 상단 절취선(페리페리)은 전혀 건드리지 않음.<br>
+            • <strong>박스 밑바닥 접착면</strong>을 히트건으로 녹여 열고 팩 30개를 인출.<br>
+            • SAR/SR을 빼고 꽝팩 30개로 채운 뒤 다시 본드로 접착 출품.<br>
+            • <strong>스니커덩크도 박스를 뜯지 못하므로 검수 통과 위험!</strong>
+          </p>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--accent-red);">
+          <div class="card-title" style="color: var(--accent-red);">2. 주작 리슈링크 (再シュリンク)</div>
+          <span class="badge badge-red" style="margin-bottom: 10px;">개인간 거래의 90% 사기</span>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+            • 시중 열수축 필름과 드라이기로 비닐을 다시 씌우는 수법.<br>
+            • 조잡한 개인 작업물은 티가 나지만, 전문 사기꾼은 정교함.<br>
+            • <strong>스니커덩크는 UV 라이트/에어홀 검수로 95% 차단</strong>하나, 메루카리 개인 직거래 시 100% 당함.
+          </p>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--accent-red);">
+          <div class="card-title" style="color: var(--accent-red);">3. 벌크 서치팩 (未開封パック)</div>
+          <span class="badge badge-red" style="margin-bottom: 10px;">낱개 팩 매입 절대 금지 이유</span>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+            • 메루카리에 상자 없이 "10팩 묶음", "20팩 세트"로 파는 매물.<br>
+            • <strong>0.001g 정밀 저울과 금속탐지기</strong>로 홀로그램 레어를 전부 빼먹은 100% 쓰레기 꽝팩.<br>
+            • <strong>원칙: 낱개 팩 매입은 무조건 0건으로 배제!</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>경고: 겉보기에 멀쩡한 미개봉이라도 안의 내용물이 이미 털려있을 수 있음을 전제해야 함</span>
+      <span>03 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: TWO-TRACK SOURCING -->
+  <div class="slide" data-slide="4">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">SOLUTION & PRINCIPLE</span>
+        <h1 class="slide-title">울트라위스키 4대 매입 원칙: "투 트랙(Two-Track) 소싱"</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card" style="border: 2px solid var(--accent-green); background: rgba(16, 185, 129, 0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="card-title" style="color: var(--accent-green); margin-bottom: 0;">Track 1. 저가 바닥권 팩 (7~8천엔대)</div>
+            <span class="badge badge-green">메루카리 슈링크나시 매입</span>
+          </div>
+          <p style="font-size: 14px; color: #cbd5e1; line-height: 1.7; margin-bottom: 14px;">
+            • <strong>대상</strong>: 메가 심포니아, 메가 브레이브, 무니키스 제로, 어비스 아이<br>
+            • <strong>매입 방식</strong>: 메루카리 <strong>"슈링크나시(シュリンクなし)"</strong> 매입<br>
+            • <strong>안전 이유</strong>: 박스 가격이 7~8천엔대라 사기꾼이 밑바닥 뜯는 인건비/공임도 안 나와 <strong>사기 메리트 자체가 제로</strong>.<br>
+            • <strong>효과</strong>: 비싼 슈링크 프리미엄을 배제하여 <strong>원가 15~20% 절감 & 마진 30% 확보!</strong>
+          </p>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--accent-blue); background: rgba(59, 130, 246, 0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="card-title" style="color: var(--accent-blue); margin-bottom: 0;">Track 2. 고가 위험 품목 (2만엔 이상 / 화제성)</div>
+            <span class="badge badge-blue">스니커덩크 '슈링크 정품' 필수</span>
+          </div>
+          <p style="font-size: 14px; color: #cbd5e1; line-height: 1.7; margin-bottom: 14px;">
+            • <strong>대상</strong>: 30th CELEBRATION, 테라스탈 페스, 포켓몬 카드 151, 초전 브레이커<br>
+            • <strong>매입 방식</strong>: <strong>스니커덩크 전문 검수 정품 슈링크 1BOX 매입</strong><br>
+            • <strong>운영 방식</strong>: <strong>사내에서 직원이 직접 슈링크를 뜯고 팩으로 분할 판매!</strong><br>
+            • <strong>효과</strong>: 2~4만엔짜리 통짜 꽝팩 사기 위험 100% 원천 차단 + 고객에게 절대 신뢰 제공.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-box" style="margin-top: 20px; background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3);">
+        <div style="font-size: 14px; font-weight: 700; color: var(--accent-yellow); margin-bottom: 4px;">
+          ⚡ 30주년 굿즈 주의: 30th FUTURISTIC BOX(피규어 세트 6.4만엔) 매입 절대 금지!
+        </div>
+        <div style="font-size: 13px; color: #cbd5e1;">
+          팩 판매 목적일 때는 피규어/덱이 든 굿즈 세트를 뜯으면 원가가 폭망합니다. 오직 <strong>일반 확장팩 「30th CELEBRATION」 1BOX(20팩)</strong>만 매입합니다.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>원칙: 잃을 게 없는 저가는 원가 절감(슈링크나시), 단가가 큰 고가는 안전 제일(슈링크 정품)</span>
+      <span>04 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: MAIN TABLE -->
+  <div class="slide" data-slide="5">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">FINANCIAL MODEL</span>
+        <h1 class="slide-title">대표 박스별 팩 판매 원가 & 마진 분석표 (JPY)</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>대표 박스명</th>
+              <th>소싱 채널 및 기준</th>
+              <th>1BOX 매입원가</th>
+              <th>팩수</th>
+              <th>팩당 매입원가</th>
+              <th>추천 팩 판매가</th>
+              <th>팩당 순마진</th>
+              <th>마진율 (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 화제성 -->
+            <tr style="background: rgba(139, 92, 246, 0.08);">
+              <td><span class="badge badge-purple">화제성 1등</span></td>
+              <td class="td-name">30th CELEBRATION (30주년)</td>
+              <td>스니커덩크 슈링크 정품</td>
+              <td class="td-num">24,413엔</td>
+              <td>20팩</td>
+              <td class="td-num highlight-blue">1,221엔</td>
+              <td class="td-num">1,500엔</td>
+              <td class="td-num highlight-green">+279엔</td>
+              <td class="td-num highlight-green">18.6%</td>
+            </tr>
+            <!-- 바닥권 -->
+            <tr>
+              <td><span class="badge badge-green">초급 바닥</span></td>
+              <td class="td-name">메가 심포니아</td>
+              <td>메루카리 슈링크나시</td>
+              <td class="td-num">6,397엔</td>
+              <td>30팩</td>
+              <td class="td-num highlight-blue">213엔</td>
+              <td class="td-num">300엔</td>
+              <td class="td-num highlight-green">+87엔</td>
+              <td class="td-num highlight-green">29.0%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">초급 바닥</span></td>
+              <td class="td-name">무니키스 제로</td>
+              <td>메루카리 슈링크나시</td>
+              <td class="td-num">6,971엔</td>
+              <td>30팩</td>
+              <td class="td-num highlight-blue">232엔</td>
+              <td class="td-num">300엔</td>
+              <td class="td-num highlight-green">+68엔</td>
+              <td class="td-num highlight-green">22.7%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">초급 바닥</span></td>
+              <td class="td-name">어비스 아이</td>
+              <td>메루카리 슈링크나시</td>
+              <td class="td-num">6,982엔</td>
+              <td>30팩</td>
+              <td class="td-num highlight-blue">232엔</td>
+              <td class="td-num">300엔</td>
+              <td class="td-num highlight-green">+68엔</td>
+              <td class="td-num highlight-green">22.7%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">초급 바닥</span></td>
+              <td class="td-name">메가 브레이브</td>
+              <td>메루카리 슈링크나시</td>
+              <td class="td-num">7,161엔</td>
+              <td>30팩</td>
+              <td class="td-num highlight-blue">238엔</td>
+              <td class="td-num">320엔</td>
+              <td class="td-num highlight-green">+82엔</td>
+              <td class="td-num highlight-green">25.6%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">초급 바닥</span></td>
+              <td class="td-name">닌자 스피너</td>
+              <td>메루카리 슈링크나시</td>
+              <td class="td-num">7,260엔</td>
+              <td>30팩</td>
+              <td class="td-num highlight-blue">242엔</td>
+              <td class="td-num">320엔</td>
+              <td class="td-num highlight-green">+78엔</td>
+              <td class="td-num highlight-green">24.4%</td>
+            </tr>
+            <!-- 중/고가 -->
+            <tr>
+              <td><span class="badge badge-blue">중급 인기</span></td>
+              <td class="td-name">스톰 에메랄다</td>
+              <td>스니커덩크 슈링크 정품</td>
+              <td class="td-num">11,723엔</td>
+              <td>30팩</td>
+              <td class="td-num highlight-blue">391엔</td>
+              <td class="td-num">480엔</td>
+              <td class="td-num highlight-green">+89엔</td>
+              <td class="td-num highlight-green">18.5%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">하이크래스</span></td>
+              <td class="td-name">MEGA 드림ex</td>
+              <td>스니커덩크 슈링크 정품</td>
+              <td class="td-num">13,366엔</td>
+              <td>10팩</td>
+              <td class="td-num highlight-blue">1,337엔</td>
+              <td class="td-num">1,650엔</td>
+              <td class="td-num highlight-green">+313엔</td>
+              <td class="td-num highlight-green">19.0%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">하이크래스</span></td>
+              <td class="td-name">테라스탈 페스ex</td>
+              <td>스니커덩크 슈링크 정품</td>
+              <td class="td-num">17,350엔</td>
+              <td>10팩</td>
+              <td class="td-num highlight-blue">1,735엔</td>
+              <td class="td-num">2,150엔</td>
+              <td class="td-num highlight-green">+415엔</td>
+              <td class="td-num highlight-green">19.3%</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-red">고급 명품</span></td>
+              <td class="td-name">포켓몬 카드 151</td>
+              <td>스니커덩크 슈링크 정품</td>
+              <td class="td-num">45,861엔</td>
+              <td>20팩</td>
+              <td class="td-num highlight-blue">2,293엔</td>
+              <td class="td-num">2,800엔</td>
+              <td class="td-num highlight-green">+507엔</td>
+              <td class="td-num highlight-green">18.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">
+        * 매입원가에는 현지 배송비(슈링크나시 300엔, 스니커덩크 500엔)가 포함되어 있습니다. 바닥권은 마진 23~29%, 고가는 18~20%의 안전 마진을 실현합니다.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>단위: 일본 엔화 (JPY ¥) / 현지 매장 매대 및 자판기/세트 판매 기준</span>
+      <span>05 / 17</span>
+    </div>
+  </div>
+
+  
+  <!-- SLIDE 6: DETAIL 확장팩 「30th CELEBRATION」 박스 (30주년) -->
+  <div class="slide" data-slide="6">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 01 · 화제성 1등 · 전략 필수</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「30th CELEBRATION」 박스 (30주년)</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-purple" style="font-size: 13px; padding: 6px 14px;">TRAFFIC DRIVER</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/28a1b458-ce7c-45f4-88e6-60f94a3c1992.webp" alt="확장팩 「30th CELEBRATION」 박스 (30주년)" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2026-09-16 최신 발매</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 20팩 (팩당 4장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">스니커덩크 슈링크 정품 필수</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">뮤 ex SAR/FUR, 30종 기념 피카츄 전종, 클래식 리메이크(초판 리자몽/루기아/샤이닝 잉어킹)</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">고가 품목이므로 메루카리 슈링크나시는 하단개봉(소코아케) 사기 표적! 반드시 스니커덩크 슈링크 정품을 매입하여 사내에서 직원이 직접 개봉 후 판매해야 100% 안전.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">24,413엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">1,221엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">1,500엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+279엔 (18.6%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">"30주년 팩 입고" 타이틀 하나로 매장 방문객과 SNS 유입을 폭발시키는 간판 미끼 상품. 팩당 1,500엔에 20팩 완판 시 박스당 약 5,600엔 순이익 창출.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>06 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: DETAIL 확장팩 「메가 심포니아」 박스 -->
+  <div class="slide" data-slide="7">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 02 · 초급 바닥권 · 최우량 안정주</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「메가 심포니아」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-green" style="font-size: 13px; padding: 6px 14px;">CASH COW</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/619e4f3a-8ff4-4243-a272-10c23b7a3175.webp" alt="확장팩 「메가 심포니아」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2025~2026 메가진화 시리즈</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 30팩 (팩당 5장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">메루카리 슈링크나시 (제조번호 일치)</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">메가 디아루가 ex SAR, 메가 펄기아 ex SAR, 아르세우스 서포트</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">정가(5,400엔) 바로 위의 7천엔대 완벽한 바닥권 형성. 사기꾼이 팩을 바꿔치기해봤자 공임도 안 나오므로 메루카리 슈링크나시로 매입하여 마진 극대화.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">6,397엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">213엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">300엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+87엔 (29.0%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">원가 213엔의 압도적 가성비. 매대에서 팩당 300엔에 편하게 집어갈 수 있는 국민 데일리 회전 상품.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>07 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: DETAIL 확장팩 「무니키스 제로」 박스 -->
+  <div class="slide" data-slide="8">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 03 · 초급 바닥권 · 2026 신작 바닥</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「무니키스 제로」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-green" style="font-size: 13px; padding: 6px 14px;">HIGH STABILITY</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/20260126035830-0.webp" alt="확장팩 「무니키스 제로」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2026-01-23 발매 (M3)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 30팩 (팩당 5장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">메루카리 슈링크나시 (제조번호 일치)</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">무니키스 제로 MUR, 메인 몬스터 SAR, 테라스탈 신규 서포트</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">2026년 정규 신작 중 최저가 바닥을 입증한 팩. 수급이 매우 원활하여 메루카리에서 6천엔대 중반에 상시 대량 매입 가능.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">6,971엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">232엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">300엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+68엔 (22.7%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">300엔 균일가 매대 코너의 기본 라인업으로 세팅하여 안정적인 일일 판매 볼륨 확보.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>08 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: DETAIL 확장팩 「어비스 아이」 박스 -->
+  <div class="slide" data-slide="9">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 04 · 초급 바닥권 · 다크 테마 인기</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「어비스 아이」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-green" style="font-size: 13px; padding: 6px 14px;">FAN FAVORITE</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/5b371f8b-95d5-4ec4-8465-d4da6e8909fa.webp" alt="확장팩 「어비스 아이」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2026-05-22 발매 (M5)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 30팩 (팩당 5장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">메루카리 슈링크나시 (제조번호 일치)</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">메가 팬텀 ex SAR, 메가 다크라이 ex SAR, 고스트 전용 트레이너</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">출시 후 거품이 완전히 소멸되어 7,800엔선 바닥권 안착. 사기 위험이 극히 낮아 슈링크나시로 소싱 최적.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">6,982엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">232엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">300엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+68엔 (22.7%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">팬텀·다크라이 등 악/고스트 타입의 두터운 매니아층 덕분에 팩 단위 소진 속도가 바닥권 팩 중 가장 빠름.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>09 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: DETAIL 확장팩 「메가 브레이브」 박스 -->
+  <div class="slide" data-slide="10">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 05 · 초급 바닥권 · 루카리오 파워</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「메가 브레이브」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-green" style="font-size: 13px; padding: 6px 14px;">TOP VOLUME</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/20250805020822-2.webp" alt="확장팩 「메가 브레이브」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2025~2026 메가진화 시리즈</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 30팩 (팩당 5장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">메루카리 슈링크나시 (제조번호 일치)</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">메가 루카리오 ex SAR, 메가 제라오라 ex SAR</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">거래량 420건 이상으로 시장 검증 완료된 8천엔대 안정권. 슈링크나시 6천엔대 후반 조달 가능.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">7,161엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">238엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">320엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+82엔 (25.6%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">부동의 인기 1위 포켓몬 루카리오 테마로, 320엔 판매 시에도 손님들의 거부감이 전혀 없이 불티나게 팔림.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>10 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: DETAIL 확장팩 「닌자 스피너」 박스 -->
+  <div class="slide" data-slide="11">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 06 · 초급 바닥권 · 개굴닌자 불패</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「닌자 스피너」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-green" style="font-size: 13px; padding: 6px 14px;">GLOBAL FAVORITE</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/244b2a87-ebe1-41bb-a812-6daa8aaddc80.webp" alt="확장팩 「닌자 스피너」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2026-03-13 발매 (M4)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 30팩 (팩당 5장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">메루카리 슈링크나시 (제조번호 일치)</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">메가 개굴닌자 ex SAR, 닌자 도구 아이템, 물 에너지 특수 SAR</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">8천엔 초반선에서 거래량 안정 유지 중. 하방이 튼튼하여 슈링크나시 소싱 시 24% 마진 보장.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">7,260엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">242엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">320엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+78엔 (24.4%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">외국인 관광객(서구권/아시아권) 선호도 1위 개굴닌자가 메인이므로 오프라인 매대 필수 진열 상품.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>11 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: DETAIL 확장팩 「스톰 에메랄다」 박스 -->
+  <div class="slide" data-slide="12">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 07 · 중급 인기 · 레쿠쟈 프리미엄</span>
+        <h1 class="slide-title" style="font-size: 26px;">확장팩 「스톰 에메랄다」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-blue" style="font-size: 13px; padding: 6px 14px;">PREMIUM EXPANSION</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/6828644c-01c4-44df-ab9e-a447be1cdff9.webp" alt="확장팩 「스톰 에메랄다」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2026-07-31 발매 (M6)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 30팩 (팩당 5장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">스니커덩크 슈링크 정품 필수</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">메가 레쿠쟈 ex SAR, 드래곤 타입 특수 에너지 UR</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">1만엔을 넘어서는 인기 팩이므로 바꿔치기 위험 존재. 스니커덩크 검수 정품을 매입해 사내 개봉하는 것이 안전.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">11,723엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">391엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">480엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+89엔 (18.5%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">레쿠쟈 팬덤 수요를 겨냥해 480~500엔대 중가 프리미엄 팩으로 포지셔닝하여 높은 객단가 유도.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>12 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: DETAIL 하이크래스팩 「MEGA 드림ex」 박스 -->
+  <div class="slide" data-slide="13">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 08 · 하이크래스 · 고밀도 레어 팩</span>
+        <h1 class="slide-title" style="font-size: 26px;">하이크래스팩 「MEGA 드림ex」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-blue" style="font-size: 13px; padding: 6px 14px;">HIGH CLASS PACK</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/20251128091038-0.webp" alt="하이크래스팩 「MEGA 드림ex」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2025-11-28 발매 연말 하이크래스</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 10팩 (팩당 10장 수록)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">스니커덩크 슈링크 정품 필수</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">메가 리자몽 X ex MA, N의 제크로무 AR, 고라파덕 AR, 실전 필수 카드 다수</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">1팩당 무조건 ex 또는 고급 레어가 봉입되는 하이크래스팩! 서치 위험이 매우 크므로 반드시 스니커덩크 슈링크 정품 매입.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">13,366엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">1,337엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">1,650엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+313엔 (19.0%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">1팩 10장 수록으로 뜯는 손맛이 최고. 팩당 1,650엔에 10팩 완판 시 박스당 3,130엔 순익 창출.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>13 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: DETAIL 하이크래스팩 「테라스탈 페스ex」 박스 -->
+  <div class="slide" data-slide="14">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 09 · 하이크래스 · 이브이즈 총출동</span>
+        <h1 class="slide-title" style="font-size: 26px;">하이크래스팩 「테라스탈 페스ex」 박스</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-blue" style="font-size: 13px; padding: 6px 14px;">ULTIMATE POPULARITY</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/20250813062440-0.webp" alt="하이크래스팩 「테라스탈 페스ex」 박스" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2024 SV 연말 하이크래스</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 10팩 (팩당 10장 수록)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">스니커덩크 슈링크 정품 필수</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">블래키·님피아·에브이 테라스탈 SAR 전종, 반짝반짝 미러 홀로 카드</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">사기꾼들이 가장 집요하게 리슈링크를 시도하는 대표 팩. 스니커덩크 전문 검수 정품이 아니면 절대 매입 불가.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">17,350엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">1,735엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">2,150엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+415엔 (19.3%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">여성 고객 및 라이트 컬렉터에게 절대적 인기. 팩당 2,150엔의 높은 객단가로 매출 볼륨 급상승 견인.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>14 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: DETAIL 강화확장팩 「포켓몬 카드 151」 박스 (슈링크) -->
+  <div class="slide" data-slide="15">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">DETAIL 10 · 최고급 명품 · 전설의 1세대</span>
+        <h1 class="slide-title" style="font-size: 26px;">강화확장팩 「포켓몬 카드 151」 박스 (슈링크)</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="badge badge-red" style="font-size: 13px; padding: 6px 14px;">LEGENDARY HERITAGE</span>
+        <div class="company-logo">🥃 ULTRAWHISKEY</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="detail-grid">
+        <!-- Left: Image & Spec -->
+        <div class="detail-left">
+          <img src="https://cdn.snkrdunk.com/upload_bg_removed/20251022073446-0.webp" alt="강화확장팩 「포켓몬 카드 151」 박스 (슈링크)" class="detail-box-img">
+          <div class="detail-spec-badge">
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">발매 시기</span> <strong>2023 전설의 명작 (글로벌 1위 수요)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">박스 규격</span> <strong>1BOX 20팩 (팩당 7장)</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8;">소싱 채널</span> <strong style="color:#38bdf8;">스니커덩크 슈링크 정품 절대 필수</strong></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis & Financials -->
+        <div class="detail-right">
+          <!-- 1. Key Cards -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-purple);">
+            <div class="detail-section-title" style="color: #c084fc;">✨ 주요 수록 카드 & 테마 가치</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">에리카의 초대 SAR, 뮤 ex SAR, 리자몽 SAR, 마스터볼 미러 카드</div>
+          </div>
+
+          <!-- 2. Sourcing Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-blue);">
+            <div class="detail-section-title" style="color: #38bdf8;">🛡️ 소싱 기준 & 리스크 관리</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">박스 단가 4.5만엔의 초고가 팩. 메루카리 매입 시 100% 털린 팩 위험! 오직 스니커덩크 검수 정품으로만 매입.</div>
+          </div>
+
+          <!-- 3. Financial Metrics -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-green);">
+            <div class="detail-section-title" style="color: #34d399;">💰 팩 판매 수지 분석 (JPY)</div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card">
+                <div class="metric-label">1BOX 매입원가</div>
+                <div class="detail-fin-val" style="color: #fff;">45,861엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">팩당 매입원가</div>
+                <div class="detail-fin-val" style="color: #38bdf8;">2,293엔</div>
+              </div>
+              <div class="detail-fin-card">
+                <div class="metric-label">추천 팩 판매가</div>
+                <div class="detail-fin-val" style="color: #fbbf24;">2,800엔</div>
+              </div>
+              <div class="detail-fin-card" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="metric-label" style="color: #34d399;">순마진 (마진율)</div>
+                <div class="detail-fin-val" style="color: #10b981;">+507엔 (18.1%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sales Strategy -->
+          <div class="detail-section" style="border-left: 3px solid var(--accent-yellow);">
+            <div class="detail-section-title" style="color: #fbbf24;">🎯 현장 판매 & 영업 포인트</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">3040 직장인 및 헤비 컬렉터의 영원한 드림팩. 팩당 2,800엔에 진열해도 망설임 없이 구매하는 최강의 브랜드 파워.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>울트라위스키(UltraWhiskey) 팩 판매 세부 분석</span>
+      <span>15 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 16: QUALITY ASSURANCE -->
+  <div class="slide" data-slide="16">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">OPERATION & TRUST</span>
+        <h1 class="slide-title">사내 30초 검수 루틴 & 고객 신뢰 100% 확보 방안</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color: var(--accent-cyan);">🔬 사내 30초 검수 체크리스트 (입고 즉시)</div>
+          <div style="font-size: 14px; line-height: 1.8; color: #cbd5e1;">
+            1. <strong>에어홀(Air Hole) 확인</strong>: 기계로 뚫은 일정한 미세 바늘구멍이 있는가?<br>
+            2. <strong>모서리 뿔(도그이어) 확인</strong>: 열풍기로 지진 주작 비닐의 튀어나온 뿔이 없는가?<br>
+            3. <strong>하단 접착면(底開け) 확인</strong>: 재접착 풀 번짐이나 종이 들뜸이 없는가?<br>
+            4. <strong>제조 로트 번호 대조</strong>: 박스 개봉 시 팩 뒷면 제조번호가 100% 일치하는가?<br>
+            <span style="color: var(--accent-red); font-size: 13px;">➔ 이상 발견 시 뜯지 않고 플랫폼에 즉시 반품/환불 요청</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color: var(--accent-green);">🛡️ 대고객 신뢰 마케팅 (서치팩 의혹 제로화)</div>
+          <div style="font-size: 14px; line-height: 1.8; color: #cbd5e1;">
+            1. <strong>"눈앞 개봉(目の前開封) 시스템"</strong>:<br>
+               오프라인 매장 손님 보는 앞에서 슈링크 정품 박스를 즉석에서 뜯어 팩 전달.<br>
+            2. <strong>제조번호 일치 보증 안내문 부착</strong>:<br>
+               "본 매장의 팩은 1BOX 제조번호가 100% 일치하는 정품 박스에서만 출고됩니다."<br>
+            3. <strong>악성 서치팩 방지 인증 스티커</strong> 도입.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>손님이 가장 두려워하는 '서치 꽝팩 공포'를 제거하는 것이 곧 매출 1위의 비결</span>
+      <span>16 / 17</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 17: CONCLUSION & ROADMAP -->
+  <div class="slide" data-slide="17">
+    <div class="slide-header">
+      <div>
+        <span class="slide-tag">ACTION PLAN</span>
+        <h1 class="slide-title">종합 결론 및 단계별 사업 추진 로드맵</h1>
+      </div>
+      <div class="company-logo">🥃 ULTRAWHISKEY</div>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+          <div class="step-num">PHASE 1 (1~2주차)</div>
+          <div class="card-title">소싱 인프라 셋업</div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+            • 스니커덩크 법인/상위 계정 등록<br>
+            • 메루카리 슈링크나시 전문 우수 셀러 리스트 구축<br>
+            • 사내 UV 감별 렌턴 및 검수 작업대 구비
+          </p>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--accent-blue);">
+          <div class="step-num">PHASE 2 (3~4주차)</div>
+          <div class="card-title">초기 테스트 매입 및 런칭</div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+            • <strong>바닥팩</strong>: 메가 심포니아/브레이브 10BOX (슈링크나시)<br>
+            • <strong>화제성</strong>: 30th CELEBRATION 3BOX (스니커 정품)<br>
+            • 매장 매대 시범 판매 및 초기 고객 반응 검증
+          </p>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--accent-green);">
+          <div class="step-num">PHASE 3 (2개월차~)</div>
+          <div class="card-title">볼륨 확장 및 카톤 매입</div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+            • 월 매출 1,000만엔 규모 도달 시 <strong>미개봉 카톤(12BOX 통박스)</strong> 직거래 전환<br>
+            • 원가 추가 5~8% 절감 및 순마진 30% 고정화
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); text-align: center; padding: 20px;">
+        <div style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px;">
+          "저가 바닥팩의 30% 마진 회전 + 30주년 정품 개봉의 압도적 신뢰도"
+        </div>
+        <div style="font-size: 14px; color: var(--accent-green);">
+          울트라위스키의 TCG 팩 판매 비즈니스는 리스크 0%와 확실한 영업이익을 동시에 달성합니다.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>발표 종료 | Q&A</span>
+      <span>17 / 17</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation Controls -->
+<div class="nav-controls">
+  <button class="nav-btn" id="prev-btn" title="이전 슬라이드 (←)">◀</button>
+  <button class="nav-btn" id="next-btn" title="다음 슬라이드 (→)">▶</button>
+</div>
+
+<div class="slide-counter">
+  <span id="current-slide-num">1</span> / <span id="total-slide-num">17</span>
+  <span class="key-tip">[← / → 키 또는 클릭]</span>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 17;
+  const slides = document.querySelectorAll('.slide');
+  const currentNumEl = document.getElementById('current-slide-num');
+
+  function showSlide(index) {
+    if (index < 1) index = 1;
+    if (index > totalSlides) index = totalSlides;
+    currentSlide = index;
+
+    slides.forEach((s) => {
+      const sIdx = parseInt(s.getAttribute('data-slide'));
+      if (sIdx === currentSlide) {
+        s.classList.add('active');
+      } else {
+        s.classList.remove('active');
+      }
+    });
+
+    currentNumEl.textContent = currentSlide;
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => {
+    showSlide(currentSlide - 1);
+  });
+
+  document.getElementById('next-btn').addEventListener('click', () => {
+    showSlide(currentSlide + 1);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      showSlide(currentSlide + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      showSlide(currentSlide - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
